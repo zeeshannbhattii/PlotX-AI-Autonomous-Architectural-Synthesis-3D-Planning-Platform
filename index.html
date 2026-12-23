@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLOTX AI — Autonomous Architectural Synthesis Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="web/styles.css" />
+
+  <!-- Three.js, OrbitControls, TWEEN.js & jsPDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tween.js/18.6.4/tween.umd.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="page-container">
+    <!-- ====================================================================
+         HERO BANNER WITH COMPLETE 2-STOREY 0-100% CONSTRUCTION ANIMATION
+         ==================================================================== -->
+    <header class="plotx-hero-card">
+      <canvas id="plotx-hero-canvas"></canvas>
+      <div class="plotx-hero-content">
+        <div class="plotx-top-tag">
+          <div class="status-live"><span class="pulse-dot"></span> STUDIO / PRACTICE 2026</div>
+          <div class="tag-meta">AUTONOMOUS ARCHITECTURAL SYNTHESIS ENGINE</div>
+        </div>
+        <div class="plotx-hero-title">PLOTX AI</div>
+        <div class="plotx-hero-desc">
+          Autonomous architectural synthesis platform. Converts site dimensions into municipal by-law compliant floor plans,
+          automated 0% to 100% 3D construction simulations, and formal 4-page engineering feasibility documentation.
+        </div>
+        <div class="plotx-stats-strip">
+          <div class="stat-col">
+            <div class="stat-num">01</div>
+            <div class="stat-label">DRAFTING SCALE</div>
+            <div class="stat-val">1/8" = 1'-0" ARCHITECTURAL</div>
+          </div>
+          <div class="stat-col">
+            <div class="stat-num">02</div>
+            <div class="stat-label">MUNICIPAL BY-LAWS</div>
+            <div class="stat-val">100% VERIFIED COMPLIANT</div>
+          </div>
+          <div class="stat-col">
+            <div class="stat-num">03</div>
+            <div class="stat-label">3D SIMULATION</div>
+            <div class="stat-val">THREE.JS 60 FPS WEBGL</div>
+          </div>
+          <div class="stat-col">
+            <div class="stat-num">04</div>
+            <div class="stat-label">DOCUMENTATION</div>
+            <div class="stat-val">4-PAGE FEASIBILITY REPORT</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         STEP 01: PROJECT INTAKE & PLANNING
+         ==================================================================== -->
+    <section class="plotx-section">
+      <div class="section-badge-wrap">
+        <div class="section-badge">STEP 01 / PROJECT INTAKE &amp; PLANNING</div>
+        <div class="section-title">Site Dimensions &amp; Architectural Parameters</div>
+        <div class="section-desc">
+          Select a standard municipal plot preset or configure custom plot dimensions, storeys (1, 2, or 3), room schedule, and design aesthetics.
+        </div>
+      </div>
+
+      <div class="sub-heading">Quick Municipal Plot Presets</div>
+      <div class="preset-row" id="preset-row">
+        <button type="button" class="preset-btn active" data-preset="5m">5 Marla (25' x 50')</button>
+        <button type="button" class="preset-btn" data-preset="7m">7 Marla (30' x 60')</button>
+        <button type="button" class="preset-btn" data-preset="10m">10 Marla (35' x 65')</button>
+        <button type="button" class="preset-btn" data-preset="1k">1 Kanal (50' x 90')</button>
+        <button type="button" class="preset-btn" data-preset="3fl">Triple Storey (35' x 65')</button>
+      </div>
+
+      <div class="grid-2">
+        <!-- Left Column: Site Geometry & Dimensions -->
+        <div class="form-panel">
+          <div class="sub-heading">Site Geometry &amp; Dimensions</div>
+
+          <div class="field-group">
+            <label class="field-label" for="client-input">Client / Owner Name</label>
+            <input type="text" id="client-input" value="Muhammad Ali" placeholder="Enter client or project owner name" />
+          </div>
+
+          <div class="field-group field-row">
+            <div>
+              <label class="field-label" for="w-slider">
+                <span>Plot Width (Feet)</span>
+                <span class="field-val-badge" id="w-val">25'</span>
+              </label>
+              <input type="range" id="w-slider" min="15" max="100" step="1" value="25" />
+            </div>
+            <div>
+              <label class="field-label" for="l-slider">
+                <span>Plot Length (Feet)</span>
+                <span class="field-val-badge" id="l-val">50'</span>
+              </label>
+              <input type="range" id="l-slider" min="30" max="150" step="1" value="50" />
+            </div>
+          </div>
+
+          <div class="field-group field-row">
+            <div>
+              <div class="field-label">Storeys / Floors</div>
+              <div class="field-info">1 = Single | 2 = Double (G+1) | 3 = Triple (G+2)</div>
+              <div class="radio-group" id="floors-radio">
+                <label class="radio-pill selected"><input type="radio" name="floors" value="1" checked /> 1</label>
+                <label class="radio-pill"><input type="radio" name="floors" value="2" /> 2</label>
+                <label class="radio-pill"><input type="radio" name="floors" value="3" /> 3</label>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="beds-slider">
+                <span>Bedrooms</span>
+                <span class="field-val-badge" id="beds-val">3</span>
+              </label>
+              <div class="field-info">Target residential suites</div>
+              <input type="range" id="beds-slider" min="2" max="6" step="1" value="3" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Architectural Concept & Styling -->
+        <div class="form-panel">
+          <div class="sub-heading">Architectural Concept &amp; Styling</div>
+
+          <div class="field-group">
+            <label class="field-label" for="kitchen-input">Kitchen Concept</label>
+            <select id="kitchen-input">
+              <option value="Open American" selected>Open American</option>
+              <option value="Closed Dirty Kitchen">Closed Dirty Kitchen</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="style-input">Aesthetic Style</label>
+            <select id="style-input">
+              <option value="Modern Contemporary" selected>Modern Contemporary</option>
+              <option value="Executive Luxury Villa">Executive Luxury Villa</option>
+              <option value="Minimalist Modern">Minimalist Modern</option>
+              <option value="Spanish Mediterranean Villa">Spanish Mediterranean Villa</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">Drawing Theme</div>
+            <div class="field-info">Blueprint (Navy) or CAD Light (Permit White)</div>
+            <div class="radio-group" id="theme-radio">
+              <label class="radio-pill selected"><input type="radio" name="theme" value="blueprint" checked /> Blueprint (Navy)</label>
+              <label class="radio-pill"><input type="radio" name="theme" value="cad_light" /> CAD Light (White)</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional AI Consultation Chatbot Accordion -->
+      <div class="accordion" id="chat-accordion">
+        <button type="button" class="accordion-header" id="chat-acc-toggle">
+          <span>💬 AI Architectural Consultation Agent (Interactive Chat)</span>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <div class="chat-box" id="chat-box">
+            <div class="chat-msg bot">Welcome to PlotX AI Architectural Studio. Tell me your plot size, number of storeys (1, 2, or 3), bedrooms, and kitchen preference — e.g. "Design a 3-storey villa on 35x65 with 5 bedrooms and open kitchen".</div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chat-input" placeholder="Ask anything, e.g.: 'Design a 3-storey villa on 35x65 with 5 bedrooms'..." />
+            <button type="button" class="chat-send-btn" id="chat-send">Consult Agent</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="primary-action-btn" id="gen-btn">
+        Synthesize Architectural Blueprint &amp; 3D Model
+      </button>
+      <div class="status-bar" id="status-box">System ready.</div>
+    </section>
+
+    <!-- ====================================================================
+         STEP 02: ARCHITECTURAL BLUEPRINT (2D NAKSHAH)
+         ==================================================================== -->
+    <section class="plotx-section">
+      <div class="section-badge-wrap">
+        <div class="section-badge">STEP 02 / ARCHITECTURAL BLUEPRINT (2D)</div>
+        <div class="section-title">2D Architectural Drawing ("Nakshah")</div>
+        <div class="section-desc">
+          Scale 1/8" = 1'-0". Features 9-inch exterior walls, 4.5-inch partition walls, door swings, window mullions, dimension chains, compass rose, and official Title Block. Supports Ground, First, and Second floors side-by-side.
+        </div>
+      </div>
+
+      <div class="bp-layout">
+        <div class="bp-canvas-wrap" id="bp-canvas-wrap">
+          <canvas id="blueprint-canvas"></canvas>
+        </div>
+        <div class="metrics-panel">
+          <div class="sub-heading">Project Specifications &amp; Municipal By-Laws</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Specification</th>
+                <th>Dimension / Value</th>
+                <th>Compliance Status</th>
+              </tr>
+            </thead>
+            <tbody id="metrics-tbody"></tbody>
+          </table>
+          <button type="button" class="download-btn" id="btn-download-bp">
+            ⬇ Download Blueprint Image (PNG)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         STEP 03: 3D REAL-TIME BUILDING CONSTRUCTION SIMULATION
+         ==================================================================== -->
+    <section class="plotx-section">
+      <div class="section-badge-wrap">
+        <div class="section-badge">STEP 03 / 3D REAL-TIME SIMULATION</div>
+        <div class="section-title">Interactive 3D WebGL Building Construction (0% to 100%)</div>
+        <div class="section-desc">
+          Automated 0% to 100% construction animation. Foundations cast, structural multi-storey walls rise, glazing fits, and roof lowers smoothly into place. Use the top toolbar to orbit, explode floor-by-floor view, or toggle lighting.
+        </div>
+      </div>
+
+      <div class="viewer-container" id="viewer-box">
+        <div class="viewer-top-overlay">
+          <div class="plotx-toolbar">
+            <button type="button" class="plotx-btn" id="btn-reconstruct">Reconstruct (0-100%)</button>
+            <button type="button" class="plotx-btn active" id="btn-rotate">Turntable Orbit</button>
+            <button type="button" class="plotx-btn" id="btn-explode">Exploded View</button>
+            <button type="button" class="plotx-btn cyan-active" id="btn-labels">Labels: ON</button>
+            <button type="button" class="plotx-btn" id="btn-lighting">Day / Night</button>
+            <button type="button" class="plotx-btn" id="btn-reset-cam">Reset Camera</button>
+          </div>
+
+          <div class="construction-hud" id="hud-box">
+            <span class="hud-text" id="hud-status">PHASE 1: CASTING REINFORCED FOUNDATION (0%)</span>
+            <div class="hud-progress-bar">
+              <div class="hud-progress-fill" id="hud-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="viewer-bottom-overlay">
+          <div class="spec-badge">
+            <div class="spec-title" id="spec-title">PLOTX AI</div>
+            <div class="spec-detail" id="spec-detail">PLOT DIMENSIONS</div>
+            <div class="spec-detail">CONTROLS: LEFT DRAG = ROTATE | SCROLL = ZOOM | RIGHT DRAG = PAN</div>
+          </div>
+
+          <div class="camera-presets">
+            <button type="button" class="plotx-btn" id="cam-iso">Isometric 45°</button>
+            <button type="button" class="plotx-btn" id="cam-top">Top Plan</button>
+            <button type="button" class="plotx-btn" id="cam-front">Front Elevation</button>
+            <button type="button" class="plotx-btn" id="cam-rear">Rear Elevation</button>
+          </div>
+        </div>
+
+        <div id="three-canvas-container"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         STEP 04: OFFICIAL 4-PAGE ENGINEERING REPORT & MATERIAL BOQ
+         ==================================================================== -->
+    <section class="plotx-section">
+      <div class="section-badge-wrap">
+        <div class="section-badge">STEP 04 / FORMAL DOCUMENTATION &amp; BOQ</div>
+        <div class="section-title">Official 4-Page Engineering Feasibility Report</div>
+        <div class="section-desc">
+          <b>Page 1:</b> Studio Identity, Project Metadata Table &amp; Executive Planning Rationale.<br />
+          <b>Page 2:</b> Drawing Title, Scale &amp; Full-Page 2D Blueprint Map ('Nakshah').<br />
+          <b>Page 3:</b> 3D Architectural Perspective Model, Elevation Heights &amp; Structural Massing Specifications.<br />
+          <b>Page 4:</b> Comprehensive Written Specifications, Room Schedule, Material BOQ &amp; Official By-Law Certification Seal.
+        </div>
+      </div>
+
+      <div class="download-grid">
+        <button type="button" class="download-btn" id="btn-download-pdf">
+          ⬇ Download Official 4-Page Report (PDF)
+        </button>
+        <button type="button" class="download-btn" id="btn-download-html">
+          ⬇ Download Printable Report (HTML)
+        </button>
+      </div>
+
+      <div class="boq-grid">
+        <div class="boq-card">
+          <div class="sub-heading">Bill of Quantities (BOQ) &amp; Material Takeoff</div>
+          <ul class="boq-list" id="boq-materials-list"></ul>
+        </div>
+        <div class="boq-card">
+          <div class="sub-heading">Estimated Project Costs</div>
+          <ul class="boq-list" id="boq-costs-list"></ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Offscreen canvas for generating 3D axonometric perspective images for Page 3 of the PDF/HTML report -->
+  <canvas id="perspective-canvas" width="1400" height="1000"></canvas>
+
+  <script src="web/engine.js"></script>
+  <script src="web/viewer3d.js"></script>
+  <script src="web/reports.js"></script>
+  <script src="web/app.js"></script>
+</body>
+</html>
