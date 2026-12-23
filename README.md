@@ -4,9 +4,8 @@ An AI-powered architectural design and civil engineering platform for generating
 
 ## Live Demo
 
-**[Launch PlotX AI Live](https://your-vercel-link.vercel.app)**
+**[Launch PlotX AI Live]((https://plot-x-ai-autonomous-architectural.vercel.app))**
 
-> *Replace the URL above with your deployed Vercel link.*
 
 ## Overview
 
